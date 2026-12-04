@@ -1,0 +1,362 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Étude solaire x_energy</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&display=swap">
+<style>
+:root {
+  --bg: #EDF2F5;
+  --surface: #FFFFFF;
+  --ink: #0F2433;
+  --muted: #53697A;
+  --line: #C3D2DC;
+  --band: #0F2A3D;
+  --band-ink: #F2F5F7;
+  --grid: #1D4663;
+  --accent: #F5A524;
+  --accent-ink: #1A1304;
+  --focus: #1B6FA8;
+  --err: #B3261E;
+  --font: "Cairo", system-ui, -apple-system, "Segoe UI", Tahoma, Arial, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0A141C; --surface: #12212D; --ink: #E7EEF3; --muted: #93A8B8; --line: #2A3F50;
+    --band: #0C2231; --band-ink: #F2F5F7; --grid: #17384F; --focus: #5FB0E6; --err: #FF8A80;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0A141C; --surface: #12212D; --ink: #E7EEF3; --muted: #93A8B8; --line: #2A3F50;
+  --band: #0C2231; --band-ink: #F2F5F7; --grid: #17384F; --focus: #5FB0E6; --err: #FF8A80;
+  color-scheme: dark;
+}
+*, *::before, *::after { box-sizing: border-box; }
+body { background: var(--bg); color: var(--ink); font-family: var(--font); font-size: 16px; line-height: 1.5; }
+#app { min-height: 100%; }
+.wrap { max-width: 560px; margin-inline: auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+
+.band {
+  background-color: var(--band);
+  background-image: linear-gradient(var(--grid) 1px, transparent 1px), linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+  background-size: 28px 28px;
+  color: var(--band-ink);
+  margin-top: calc(-1 * env(safe-area-inset-top, 0px));
+  padding-top: calc(env(safe-area-inset-top, 0px) + 18px);
+  padding-bottom: 28px;
+}
+.top { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 1.15rem; min-width: 0; }
+.brand svg { flex: none; width: 44px; height: 44px; }
+.lang { display: flex; border: 1.5px solid rgba(242,245,247,.35); border-radius: 999px; overflow: hidden; flex: none; }
+.lang button { font: inherit; font-weight: 600; font-size: .9rem; background: transparent; color: var(--band-ink); border: 0; padding: 6px 14px; min-height: 36px; cursor: pointer; }
+.lang button[aria-pressed="true"] { background: var(--band-ink); color: var(--band); }
+.kicker { margin: 26px 0 6px; color: var(--accent); font-weight: 800; font-size: .85rem; text-transform: uppercase; }
+[dir="ltr"] .kicker { letter-spacing: .1em; }
+h1 { margin: 0 0 8px; font-size: clamp(1.45rem, 5.6vw, 2rem); line-height: 1.25; font-weight: 800; text-wrap: balance; }
+.lead { margin: 0; color: rgba(242,245,247,.82); max-width: 44ch; }
+
+main { padding-block: 22px 40px; }
+form { display: flex; flex-direction: column; gap: 18px; background: var(--surface); border: 1.5px solid var(--line); border-radius: 16px; padding: 20px 16px; }
+.pair { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 14px; }
+.field, fieldset { min-width: 0; margin: 0; padding: 0; border: 0; display: flex; flex-direction: column; gap: 6px; }
+label.l, legend { font-weight: 600; font-size: .95rem; padding: 0; }
+.hint { color: var(--muted); font-size: .82rem; }
+input[type="text"], input[type="tel"], select {
+  font: inherit; font-size: 16px; color: var(--ink); background: var(--surface);
+  border: 1.5px solid var(--line); border-radius: 10px; min-height: 48px; padding: 8px 12px; width: 100%;
+}
+select { appearance: auto; }
+input:focus-visible, select:focus-visible, button:focus-visible, a.btn:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+[aria-invalid="true"] { border-color: var(--err) !important; }
+.err { color: var(--err); font-size: .85rem; min-height: 1.2em; }
+.seg { display: flex; gap: 8px; }
+.seg label { flex: 1; position: relative; }
+.seg input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.seg span { display: flex; align-items: center; justify-content: center; min-height: 48px; border: 1.5px solid var(--line); border-radius: 10px; background: var(--surface); font-weight: 600; }
+.seg input:checked + span { background: var(--ink); color: var(--surface); border-color: var(--ink); }
+.seg input:focus-visible + span { outline: 3px solid var(--focus); outline-offset: 2px; }
+fieldset[aria-invalid="true"] .seg span { border-color: var(--err); }
+
+.actions { display: flex; flex-direction: column; gap: 10px; margin-top: 4px; }
+.btn { font: inherit; font-weight: 800; display: flex; align-items: center; justify-content: center; min-height: 52px; padding: 10px 18px; border-radius: 12px; text-decoration: none; cursor: pointer; border: 1.5px solid transparent; }
+.btn-primary { background: var(--accent); color: var(--accent-ink); }
+.btn-ghost { background: transparent; color: var(--ink); border-color: var(--line); font-weight: 600; }
+.note { min-height: 1.4em; font-size: .9rem; color: var(--muted); }
+#manual { font: inherit; font-size: 14px; width: 100%; min-height: 150px; border: 1.5px solid var(--line); border-radius: 10px; padding: 10px; background: var(--surface); color: var(--ink); }
+.privacy { margin: 14px 4px 0; color: var(--muted); font-size: .85rem; }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
+</style>
+
+<div id="app" lang="fr" dir="ltr">
+  <header class="band">
+    <div class="wrap">
+      <div class="top">
+        <div class="brand">
+          <svg viewBox="0 0 120 120" aria-hidden="true" fill="none" stroke-linecap="round">
+            <circle cx="60" cy="60" r="58" fill="#0F2A3D" stroke="rgba(242,245,247,.25)" stroke-width="2"/>
+            <line x1="30" y1="90" x2="86" y2="34" stroke="#F5A524" stroke-width="15"/>
+            <line x1="30" y1="30" x2="90" y2="90" stroke="#0F2A3D" stroke-width="23"/>
+            <line x1="30" y1="30" x2="90" y2="90" stroke="#F2F5F7" stroke-width="15"/>
+            <circle cx="100" cy="20" r="9" fill="#F5A524" stroke="none"/>
+          </svg>
+          <span>x_energy</span>
+        </div>
+        <div class="lang" role="group" aria-label="Langue / اللغة">
+          <button type="button" id="b-fr" aria-pressed="true">FR</button>
+          <button type="button" id="b-ar" aria-pressed="false">العربية</button>
+        </div>
+      </div>
+      <p class="kicker" data-i="kicker"></p>
+      <h1 data-i="h1"></h1>
+      <p class="lead" data-i="lead"></p>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <form id="f" novalidate autocomplete="on">
+      <div class="pair">
+        <div class="field">
+          <label class="l" for="prenom" data-i="prenom"></label>
+          <input type="text" id="prenom" name="given-name" autocomplete="given-name">
+          <span class="err" id="e-prenom"></span>
+        </div>
+        <div class="field">
+          <label class="l" for="nom" data-i="nom"></label>
+          <input type="text" id="nom" name="family-name" autocomplete="family-name">
+          <span class="err" id="e-nom"></span>
+        </div>
+      </div>
+
+      <div class="field">
+        <label class="l" for="tel" data-i="tel"></label>
+        <input type="tel" id="tel" name="tel" inputmode="tel" autocomplete="tel" dir="ltr" style="text-align:start" data-ph="telPh">
+        <span class="hint" data-i="telHint"></span>
+        <span class="err" id="e-tel"></span>
+      </div>
+
+      <div class="pair">
+        <div class="field">
+          <label class="l" for="gov" data-i="gov"></label>
+          <select id="gov" name="gov"></select>
+          <span class="err" id="e-gov"></span>
+        </div>
+        <div class="field">
+          <label class="l" for="area" data-i="area"></label>
+          <input type="text" id="area" name="area" data-ph="areaPh">
+          <span class="err" id="e-area"></span>
+        </div>
+      </div>
+
+      <fieldset id="fs-steg">
+        <legend data-i="steg"></legend>
+        <div class="seg">
+          <label><input type="radio" name="steg" value="yes"><span data-i="yes"></span></label>
+          <label><input type="radio" name="steg" value="no"><span data-i="no"></span></label>
+        </div>
+        <span class="err" id="e-steg"></span>
+      </fieldset>
+
+      <fieldset id="fs-bat">
+        <legend data-i="bat"></legend>
+        <div class="seg">
+          <label><input type="radio" name="bat" value="yes"><span data-i="yes"></span></label>
+          <label><input type="radio" name="bat" value="no"><span data-i="no"></span></label>
+        </div>
+        <span class="err" id="e-bat"></span>
+      </fieldset>
+
+      <div class="actions">
+        <a class="btn btn-primary" id="cta" href="#" target="_blank" rel="noopener" data-i="send"></a>
+        <a class="btn btn-ghost" id="mail" href="#" data-i="mail"></a>
+        <button type="button" class="btn btn-ghost" id="copy" data-i="copy"></button>
+        <p class="note" id="note" role="status" aria-live="polite"></p>
+        <p class="hint" dir="ltr" style="text-align:center;margin:0"><span id="mailaddr"></span></p>
+        <div id="manualWrap" hidden>
+          <textarea id="manual" readonly aria-label="Message"></textarea>
+        </div>
+      </div>
+    </form>
+    <p class="privacy" data-i="privacy"></p>
+  </main>
+</div>
+
+<script>
+(function () {
+  var WA_NUMBER = "21625588480";
+  var MAIL_TO = "benatigwassim5@gmail.com";
+
+  var GOV = [["Tunis","تونس"],["Ariana","أريانة"],["Ben Arous","بن عروس"],["Manouba","منوبة"],["Nabeul","نابل"],["Zaghouan","زغوان"],["Bizerte","بنزرت"],["Béja","باجة"],["Jendouba","جندوبة"],["Le Kef","الكاف"],["Siliana","سليانة"],["Sousse","سوسة"],["Monastir","المنستير"],["Mahdia","المهدية"],["Sfax","صفاقس"],["Kairouan","القيروان"],["Kasserine","القصرين"],["Sidi Bouzid","سيدي بوزيد"],["Gabès","قابس"],["Médenine","مدنين"],["Tataouine","تطاوين"],["Gafsa","قفصة"],["Tozeur","توزر"],["Kébili","قبلي"]];
+
+  var T = {
+    fr: {
+      kicker: "Étude gratuite",
+      h1: "Recevez une étude pour votre installation solaire",
+      lead: "Remplissez ces informations et l'équipe x_energy vous rappelle.",
+      prenom: "Prénom", nom: "Nom",
+      tel: "Numéro de téléphone", telPh: "98 123 456", telHint: "8 chiffres, par exemple 98 123 456",
+      gov: "Gouvernorat", govPh: "Choisir", area: "Ville ou quartier", areaPh: "Ex. La Marsa, Ennasr",
+      steg: "Le logement ou local est-il raccordé à la STEG ?",
+      bat: "Souhaitez-vous installer une batterie de stockage ?",
+      yes: "Oui", no: "Non",
+      send: "Envoyer sur WhatsApp", mail: "Envoyer par e-mail", copy: "Copier le message",
+      readyMail: "Votre application e-mail va s'ouvrir avec le message prêt. Si rien ne se passe, copiez le message.",
+      ready: "WhatsApp va s'ouvrir avec votre message prêt. Appuyez sur Envoyer pour terminer.",
+      copied: "Message copié. Collez-le dans votre conversation.",
+      copyFail: "Copiez le message ci-dessous.",
+      privacy: "Vos informations sont envoyées à l'équipe x_energy par WhatsApp ou par e-mail, selon votre choix. Cette page ne les enregistre pas.",
+      eReq: "Ce champ est obligatoire.", eTel: "Entrez un numéro tunisien de 8 chiffres.", eChoose: "Choisissez une réponse."
+    },
+    ar: {
+      kicker: "دراسة مجانية",
+      h1: "احصل على دراسة لتركيب الطاقة الشمسية",
+      lead: "املأ المعلومات التالية وسيتصل بك فريق x_energy.",
+      prenom: "الاسم", nom: "اللقب",
+      tel: "رقم الهاتف", telPh: "98 123 456", telHint: "8 أرقام، مثال: 98 123 456",
+      gov: "الولاية", govPh: "اختر", area: "المدينة أو الحي", areaPh: "مثال: المرسى، النصر",
+      steg: "هل المنزل أو المحل مربوط بشبكة الستاغ؟",
+      bat: "هل تريد تركيب بطارية تخزين؟",
+      yes: "نعم", no: "لا",
+      send: "أرسل عبر واتساب", mail: "إرسال عبر البريد الإلكتروني", copy: "نسخ الرسالة",
+      readyMail: "سيفتح تطبيق البريد والرسالة جاهزة. إذا لم يحدث شيء، انسخ الرسالة.",
+      ready: "سيفتح واتساب والرسالة جاهزة. اضغط إرسال لإتمام الطلب.",
+      copied: "تم نسخ الرسالة. الصقها في المحادثة.",
+      copyFail: "انسخ الرسالة من الأسفل.",
+      privacy: "تُرسل معلوماتك إلى فريق x_energy عبر واتساب أو البريد الإلكتروني حسب اختيارك، ولا تحفظها هذه الصفحة.",
+      eReq: "هذا الحقل مطلوب.", eTel: "أدخل رقم هاتف تونسي من 8 أرقام.", eChoose: "اختر إجابة."
+    }
+  };
+
+  var nav = (navigator.language || "fr").toLowerCase();
+  var lang = nav.indexOf("ar") === 0 ? "ar" : "fr";
+
+  function $(id) { return document.getElementById(id); }
+  var app = $("app"), cta = $("cta"), copyBtn = $("copy"), note = $("note"), manual = $("manual"), manualWrap = $("manualWrap");
+  var gov = $("gov");
+
+  function t(k) { return T[lang][k]; }
+  function val(id) { return $(id).value.replace(/^\s+|\s+$/g, ""); }
+  function radio(name) { var r = document.querySelector('input[name="' + name + '"]:checked'); return r ? r.value : ""; }
+  function phone() {
+    var d = $("tel").value.replace(/\D/g, "");
+    if (d.length === 11 && d.indexOf("216") === 0) d = d.slice(3);
+    return /^\d{8}$/.test(d) ? d : "";
+  }
+
+  function clearErrors() {
+    ["prenom", "nom", "tel", "gov", "area", "steg", "bat"].forEach(function (k) { $("e-" + k).textContent = ""; });
+    ["prenom", "nom", "tel", "gov", "area"].forEach(function (k) { $(k).removeAttribute("aria-invalid"); });
+    $("fs-steg").removeAttribute("aria-invalid"); $("fs-bat").removeAttribute("aria-invalid");
+  }
+
+  function applyLang() {
+    app.lang = lang; app.dir = lang === "ar" ? "rtl" : "ltr";
+    document.querySelectorAll("[data-i]").forEach(function (el) { el.textContent = t(el.getAttribute("data-i")); });
+    document.querySelectorAll("[data-ph]").forEach(function (el) { el.placeholder = t(el.getAttribute("data-ph")); });
+    var cur = gov.value;
+    gov.innerHTML = "";
+    var o0 = document.createElement("option"); o0.value = ""; o0.textContent = t("govPh"); gov.appendChild(o0);
+    GOV.forEach(function (g, i) {
+      var o = document.createElement("option"); o.value = String(i); o.textContent = g[lang === "ar" ? 1 : 0]; gov.appendChild(o);
+    });
+    gov.value = cur;
+    $("b-fr").setAttribute("aria-pressed", lang === "fr" ? "true" : "false");
+    $("b-ar").setAttribute("aria-pressed", lang === "ar" ? "true" : "false");
+    clearErrors(); note.textContent = "";
+  }
+
+  function validate(show) {
+    var bad = [];
+    function fail(id, key, fs) {
+      bad.push(id);
+      if (!show) return;
+      $("e-" + id).textContent = t(key);
+      if (fs) $(fs).setAttribute("aria-invalid", "true"); else $(id).setAttribute("aria-invalid", "true");
+    }
+    if (show) clearErrors();
+    if (!val("prenom")) fail("prenom", "eReq");
+    if (!val("nom")) fail("nom", "eReq");
+    if (!phone()) fail("tel", val("tel") ? "eTel" : "eReq");
+    if (!gov.value) fail("gov", "eReq");
+    if (!val("area")) fail("area", "eReq");
+    if (!radio("steg")) fail("steg", "eChoose", "fs-steg");
+    if (!radio("bat")) fail("bat", "eChoose", "fs-bat");
+    if (show && bad.length) {
+      var first = bad[0], el = (first === "steg" || first === "bat") ? document.querySelector('input[name="' + first + '"]') : $(first);
+      if (el && el.focus) el.focus();
+    }
+    return bad.length === 0;
+  }
+
+  function message() {
+    var g = gov.value === "" ? "" : GOV[+gov.value][0];
+    var p = phone();
+    var tel = p ? "+216 " + p.slice(0, 2) + " " + p.slice(2, 5) + " " + p.slice(5) : $("tel").value;
+    return [
+      "Bonjour x_energy, je souhaite une étude solaire gratuite.",
+      "Prénom : " + val("prenom"),
+      "Nom : " + val("nom"),
+      "Téléphone : " + tel,
+      "Localisation : " + g + (val("area") ? ", " + val("area") : ""),
+      "Raccordé à la STEG : " + (radio("steg") === "yes" ? "Oui" : radio("steg") === "no" ? "Non" : ""),
+      "Installation de batterie : " + (radio("bat") === "yes" ? "Oui" : radio("bat") === "no" ? "Non" : "")
+    ].join("\n");
+  }
+
+  function refresh() {
+    var m = message();
+    manual.value = m;
+    if (WA_NUMBER) cta.href = "https://wa.me/" + WA_NUMBER + "?text=" + encodeURIComponent(m);
+    $("mail").href = "mailto:" + MAIL_TO + "?subject=" + encodeURIComponent("Demande d'étude solaire x_energy") + "&body=" + encodeURIComponent(m);
+  }
+
+  if (!WA_NUMBER) { cta.hidden = true; copyBtn.className = "btn btn-primary"; }
+
+  $("f").addEventListener("submit", function (e) { e.preventDefault(); });
+  function onEdit(e) {
+    var el = e.target, k = el.type === "radio" ? el.name : el.id, er = $("e-" + k);
+    if (er) er.textContent = "";
+    if (el.type === "radio") { var fs = $("fs-" + k); if (fs) fs.removeAttribute("aria-invalid"); } else el.removeAttribute("aria-invalid");
+    refresh();
+  }
+  $("f").addEventListener("input", onEdit);
+  $("f").addEventListener("change", onEdit);
+
+  cta.addEventListener("click", function (e) {
+    e.preventDefault();
+    if (!validate(true)) { note.textContent = ""; return; }
+    refresh();
+    note.textContent = t("ready");
+    window.open(cta.href, "_blank", "noopener");
+  });
+
+  $("mail").addEventListener("click", function (e) {
+    e.preventDefault();
+    if (!validate(true)) { note.textContent = ""; return; }
+    refresh();
+    note.textContent = t("readyMail");
+    window.location.href = $("mail").href;
+  });
+
+  copyBtn.addEventListener("click", function () {
+    if (!validate(true)) { note.textContent = ""; return; }
+    refresh();
+    function fallback() { manualWrap.hidden = false; manual.focus(); manual.select(); note.textContent = t("copyFail"); }
+    try {
+      navigator.clipboard.writeText(manual.value).then(function () { note.textContent = t("copied"); }, fallback);
+    } catch (err) { fallback(); }
+  });
+
+  $("b-fr").addEventListener("click", function () { lang = "fr"; applyLang(); refresh(); });
+  $("b-ar").addEventListener("click", function () { lang = "ar"; applyLang(); refresh(); });
+
+  $("mailaddr").textContent = MAIL_TO;
+  applyLang(); refresh();
+})();
+</script>
+
+</body></html>
+```[cite: 1]
+
+Fih déja numéro WhatsApp (`21625588480`) w l'adresse mail (`benatigwassim5@gmail.com`) mteek[cite: 1]. 7ottou fi `index.html` 3al GitHub w ba3d activer **Pages** bch ywali lien direct.
